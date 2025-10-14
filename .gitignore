@@ -1,0 +1,52 @@
+## Ignore Visual Studio temporary files, build results, and
+## user-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vs/
+
+# Build Folders
+bin/
+obj/
+
+# Visual Studio Code workspace
+.vscode/
+
+# Rider
+.idea/
+
+# NuGet
+packages/
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Rider
+*.sln.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# user secrets
+secrets.json
+
+# Publish folder
+publish/
+
+# Logs
+*.log
+
+# Local DB
+*.mdf
+*.ldf
+
+# Test results
+TestResults/
+
+# dotnet tool restore
+/.dotnet_tools/
