@@ -10,10 +10,18 @@ var builder = WebApplication.CreateBuilder(args);
 // Cadena de conexión Somee desde appsettings.json
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
-// Configurar DbContext
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(connectionString)
-);
+// Configurar DbContext: usar InMemory en Development para facilitar pruebas locales
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseInMemoryDatabase("AppointmentManagerDev"));
+}
+else
+{
+    // En producción usar SQL Server (cadena en appsettings.json o variable de entorno)
+    builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseSqlServer(connectionString));
+}
 
 builder.Services.AddControllers();
 
