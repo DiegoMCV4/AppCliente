@@ -1,57 +1,95 @@
-# Appointment Manager - Frontend y Desktop (Electron)
+Appointment Manager – Frontend y Aplicación de Escritorio (Electron)
 
-Este repo contiene la API (.NET 9) y añadí un frontend minimal en React+Vite y un wrapper Electron para escritorio.
+Este proyecto incluye la API desarrollada en .NET 9, un frontend sencillo en React + Vite, y una pequeña aplicación de escritorio creada con Electron que reutiliza el mismo frontend.
 
-Estructura añadida:
-- `frontend/` - React + Vite (TypeScript). Interfaz mínima que lista `api/citas`.
-- `desktop/` - Proyecto mínimo de Electron que carga el dev server de Vite o la `frontend/dist/index.html` cuando está construida.
+Estructura del proyecto
 
-Instrucciones rápidas (Windows PowerShell):
+frontend/ – Aplicación React (TypeScript) creada con Vite. Muestra una interfaz básica que consume el endpoint api/citas.
 
-1) Ejecutar la API (desde la raíz del repo):
+desktop/ – Proyecto mínimo con Electron. En modo desarrollo carga el servidor de Vite; cuando el frontend está compilado, abre el archivo frontend/dist/index.html.
 
-```powershell
-cd 'C:\Users\1150070020\Downloads\API REST'
-# (ya lo arrancaste antes)
+Instructivo de uso (Windows – PowerShell)
+1. Iniciar la API
+
+Abrir PowerShell.
+
+Moverse a la carpeta donde se encuentra la solución:
+
+cd "C:\Users\1150070020\Downloads\API REST"
+
+
+Ejecutar la API:
+
 dotnet run --project AppointmentManager.Api.csproj
-```
 
-2) Arrancar el frontend:
 
-```powershell
-cd 'C:\Users\1150070020\Downloads\API REST\frontend'
+La API quedará disponible normalmente en:
+http://localhost:5000
+
+2. Iniciar el frontend (React + Vite)
+
+En una nueva terminal, ir a la carpeta del frontend:
+
+cd "C:\Users\1150070020\Downloads\API REST\frontend"
+
+
+Instalar dependencias:
+
 npm install
+
+
+Iniciar el servidor de desarrollo:
+
 npm run dev
-```
 
-Abre en el navegador: http://localhost:5173 — la app llama a `http://localhost:5000/api/citas` por defecto.
 
-3) Ejecutar la app de escritorio (opcional):
+La página se abrirá en:
+http://localhost:5173
 
-- En desarrollo: abre otra terminal, arranca el dev server del frontend (paso 2) y luego:
+El frontend se comunica por defecto con la API mediante:
+http://localhost:5000/api/citas
 
-```powershell
-cd 'C:\Users\1150070020\Downloads\API REST\desktop'
+3. Ejecutar la aplicación de escritorio (Electron) – Opcional
+Modo desarrollo
+
+Mantener corriendo el frontend (paso 2).
+
+Abrir otra terminal y entrar al proyecto de escritorio:
+
+cd "C:\Users\1150070020\Downloads\API REST\desktop"
+
+
+Instalar dependencias:
+
 npm install
+
+
+Iniciar Electron:
+
 npm start
-```
 
-- Para ejecutar una app de escritorio empacada, primero genera la build del frontend:
+Modo empaquetado (cargar la build del frontend)
 
-```powershell
+Generar la build del frontend:
+
 cd frontend
 npm run build
-```
 
-Luego en `desktop` ejecuta `npm start` y Electron cargará `../frontend/dist/index.html`.
 
-Notas:
-- Si tu API utiliza otro puerto cambia la `baseURL` en `frontend/src/api.ts`.
-- Para una app de escritorio nativa con .NET considerar crear un proyecto WPF o .NET MAUI; aquí usé Electron para rapidez y reuso del frontend.
+Volver al proyecto de escritorio y ejecutarlo:
 
-Si quieres, continúo con:
-- añadir páginas CRUD completas (crear/editar citas, clientes, profesionales, servicios),
-- añadir autenticación básica, o
-- generar una build de ejemplo y empaquetarla.
+cd ../desktop
+npm start
 
-Dime qué prefieres que haga a continuación.
+
+Electron abrirá automáticamente el archivo:
+../frontend/dist/index.html
+
+Notas importantes
+
+Si la API se ejecuta en otro puerto, hay que actualizar la URL base en:
+
+frontend/src/api.ts
+
+
+Si se prefiere una aplicación de escritorio 100% nativa con .NET, se puede considerar usar WPF o .NET MAUI. En este caso se eligió Electron para reutilizar el frontend y acelerar el desarrollo.
